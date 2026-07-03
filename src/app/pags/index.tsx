@@ -20,7 +20,7 @@ export default function Home() {
         contentContainerStyle={styles.content}
       >
         <Text style={styles.title}>
-          Passeio de cão em Portugal, pet sitter e hospedagem na sua zona.
+          Passeio de cães em Portugal, pet sitter e hospedagem na sua zona.
         </Text>
 
         <Text style={styles.subtitle}>
