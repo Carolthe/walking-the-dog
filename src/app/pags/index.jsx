@@ -20,7 +20,7 @@ export default function Home() {
         contentContainerStyle={styles.content}
       >
         <Text style={styles.title}>
-          Passeio de cães em Portugal, pet sitter e hospedagem na sua zona.
+          Passeio de cães em Portugal, encontre pessoas na sua zona.
         </Text>
 
         <Text style={styles.subtitle}>
@@ -37,15 +37,15 @@ export default function Home() {
 
         <InfoCard
           emoji="🙋‍♀️🐶"
-          title="1. Escolha o cuidador ideal"
-          description="Veja profissionais verificados disponíveis na sua região e escolha quem cuidará do seu pet."
+          title="1. Escolha o dog walker ideal"
+          description="Veja profissionais verificados disponíveis na sua região e escolha quem passeará com o seu cão."
         />
 
         <InfoCard
           emoji="📅🐕"
           background="#F6E7E1"
           title="2. Agende em poucos passos"
-          description="Escolha a data, horário e confirme o atendimento rapidamente."
+          description="Escolha a data, horário e confirme o passeio rapidamente."
         />
       </ScrollView>
     </SafeAreaView>
@@ -59,7 +59,8 @@ const styles = StyleSheet.create({
   },
 
   content: {
-    padding: 20,
+    paddingHorizontal: 20,
+    paddingVertical: 10,
     paddingBottom: 40,
   },
 

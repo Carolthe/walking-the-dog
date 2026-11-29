@@ -36,11 +36,11 @@ export default function ServiceCard() {
         />
 
         <Option
-          title="Hospedagem"
+          title="Busca em Casa"
           icon={<Ionicons name="home-outline" size={35} />}
         />
 
-        <Option
+        {/* <Option
           title="Adestramento"
           icon={<MaterialCommunityIcons name="dog-side" size={35} />}
         />
@@ -48,13 +48,20 @@ export default function ServiceCard() {
         <Option
           title="Pet Sitter"
           icon={<MaterialCommunityIcons name="dog" size={35} />}
-        />
+        /> */}
       </View>
 
       <View style={styles.input}>
         <Feather name="calendar" size={20} color="#28D5D5" />
         <TextInput
           placeholder="dd/mm/aaaa"
+          style={styles.textInput}
+        />
+      </View>
+      <View style={styles.input}>
+        <Ionicons name="time-outline" size={20} color="#28D5D5" />
+        <TextInput
+          placeholder="10:30"
           style={styles.textInput}
         />
       </View>
@@ -66,7 +73,18 @@ export default function ServiceCard() {
           color="#28D5D5"
         />
         <TextInput
-          placeholder="Região aproximada"
+          placeholder="Aonde buscar o pet?"
+          style={styles.textInput}
+        />
+      </View>
+         <View style={styles.input}>
+        <Ionicons
+          name="location-outline"
+          size={20}
+          color="#28D5D5"
+        />
+        <TextInput
+          placeholder="Região do passeio"
           style={styles.textInput}
         />
       </View>
