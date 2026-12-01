@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 
 import { Ionicons } from '@expo/vector-icons';
+import { useRouter, useLocalSearchParams } from 'expo-router';
 
 const COLORS = {
   primary: '#20CFCF',
@@ -25,8 +26,7 @@ const COLORS = {
   white: '#FFFFFF',
 };
 
-// Disponibilidade de exemplo.
-// Posteriormente podes carregar estes dados de uma base de dados.
+// DISPONIBILIDADE
 const disponibilidade = [
   {
     dia: 'Seg',
@@ -72,36 +72,46 @@ const disponibilidade = [
   },
 ];
 
-// Preços de exemplo, ajustáveis conforme o teu modelo de negócio.
+// DURAÇÕES E PREÇOS
 const duracoes = [
   { minutos: 50, preco: 5 },
   { minutos: 80, preco: 7 },
   { minutos: 120, preco: 10 },
 ];
 
-export default function PerfilIndividualDogWalker({
-  navigation,
-  route,
-}) {
-  const walker = route?.params?.walker || {};
+export default function PerfilIndividualDogWalker() {
+  const router = useRouter();
 
+  const { walker } = useLocalSearchParams();
+
+  // RECEBER DADOS DO DOG WALKER
+  let dogWalker = {};
+
+  try {
+    dogWalker = walker ? JSON.parse(walker) : {};
+  } catch (error) {
+    console.error('Erro ao carregar dog walker:', error);
+  }
+
+  // ESTADOS
   const [diaSelecionado, setDiaSelecionado] = useState(0);
   const [horarioSelecionado, setHorarioSelecionado] = useState(null);
   const [duracaoSelecionada, setDuracaoSelecionada] = useState(50);
 
-  const nome = walker.name || 'Sofia Martins';
-  const idade = walker.age || 26;
-  const avaliacao = walker.rating || 4.9;
-  const passeios = walker.walks || 128;
+  // INFORMAÇÕES DO DOG WALKER
+  const nome = dogWalker.name || 'Sofia Martins';
+  const idade = dogWalker.age || 26;
+  const avaliacao = dogWalker.rating || 4.9;
+  const passeios = dogWalker.walks || 128;
 
   const fotoPrincipal =
-    walker.image || 'https://i.pravatar.cc/500?img=47';
+    dogWalker.image || 'https://i.pravatar.cc/500?img=47';
 
   const segundaFoto =
-    walker.secondImage || 'https://i.pravatar.cc/500?img=48';
+    dogWalker.secondImage || 'https://i.pravatar.cc/500?img=48';
 
   const descricao =
-    walker.fullDescription ||
+    dogWalker.fullDescription ||
     `${nome} é uma pessoa apaixonada por animais, com experiência em passeios de cães de diferentes portes e personalidades. O seu objetivo é proporcionar passeios seguros, divertidos e cheios de carinho, respeitando sempre o ritmo e as necessidades de cada cão.`;
 
   const diaAtual = disponibilidade[diaSelecionado];
@@ -110,11 +120,18 @@ export default function PerfilIndividualDogWalker({
     (item) => item.minutos === duracaoSelecionada
   );
 
+  // VOLTAR À LISTA DE DOG WALKERS
+  const voltarPerfilDogWalker = () => {
+    router.replace('/pags/PerfilDogWalker');
+  };
+
+  // SELECIONAR DIA
   const selecionarDia = (index) => {
     setDiaSelecionado(index);
     setHorarioSelecionado(null);
   };
 
+  // CONTINUAR PARA PAGAMENTO
   const continuarPagamento = () => {
     if (!horarioSelecionado) {
       Alert.alert(
@@ -124,12 +141,15 @@ export default function PerfilIndividualDogWalker({
       return;
     }
 
-    navigation.navigate('Pagamento', {
-      dogWalkerName: nome,
-      valor: duracaoAtual.preco,
-      duracao: duracaoAtual.minutos,
-      dia: diaAtual.nome,
-      horario: horarioSelecionado,
+    router.push({
+      pathname: '/pags/Pagamento',
+      params: {
+        dogWalkerName: nome,
+        valor: String(duracaoAtual.preco),
+        duracao: String(duracaoAtual.minutos),
+        dia: diaAtual.nome,
+        horario: horarioSelecionado,
+      },
     });
   };
 
@@ -145,7 +165,7 @@ export default function PerfilIndividualDogWalker({
         <View style={styles.header}>
           <TouchableOpacity
             style={styles.backButton}
-            onPress={() => navigation.goBack()}
+            onPress={voltarPerfilDogWalker}
             activeOpacity={0.75}
           >
             <Ionicons
@@ -181,6 +201,7 @@ export default function PerfilIndividualDogWalker({
               size={15}
               color="#FFFFFF"
             />
+
             <Text style={styles.photoBadgeText}>
               Perfil verificado
             </Text>
@@ -191,7 +212,9 @@ export default function PerfilIndividualDogWalker({
 
         <View style={styles.profileHeader}>
           <View style={styles.nameContainer}>
-            <Text style={styles.name}>{nome}</Text>
+            <Text style={styles.name}>
+              {nome}
+            </Text>
 
             <View style={styles.verifiedIcon}>
               <Ionicons
@@ -213,9 +236,11 @@ export default function PerfilIndividualDogWalker({
                 size={17}
                 color="#FFB800"
               />
+
               <Text style={styles.statValue}>
                 {Number(avaliacao).toFixed(1)}
               </Text>
+
               <Text style={styles.statLabel}>
                 Avaliação
               </Text>
@@ -229,9 +254,11 @@ export default function PerfilIndividualDogWalker({
                 size={18}
                 color={COLORS.primaryDark}
               />
+
               <Text style={styles.statValue}>
                 {passeios}
               </Text>
+
               <Text style={styles.statLabel}>
                 Passeios
               </Text>
@@ -245,9 +272,11 @@ export default function PerfilIndividualDogWalker({
                 size={18}
                 color={COLORS.primaryDark}
               />
+
               <Text style={styles.statValue}>
                 Verificado
               </Text>
+
               <Text style={styles.statLabel}>
                 AuGo!
               </Text>
@@ -501,6 +530,7 @@ export default function PerfilIndividualDogWalker({
             <Text style={styles.bookingLabel}>
               Dog Walker
             </Text>
+
             <Text style={styles.bookingValue}>
               {nome}
             </Text>
@@ -510,6 +540,7 @@ export default function PerfilIndividualDogWalker({
             <Text style={styles.bookingLabel}>
               Dia
             </Text>
+
             <Text style={styles.bookingValue}>
               {diaAtual.nome}
             </Text>
@@ -519,6 +550,7 @@ export default function PerfilIndividualDogWalker({
             <Text style={styles.bookingLabel}>
               Horário
             </Text>
+
             <Text style={styles.bookingValue}>
               {horarioSelecionado || 'Por selecionar'}
             </Text>
@@ -528,6 +560,7 @@ export default function PerfilIndividualDogWalker({
             <Text style={styles.bookingLabel}>
               Duração
             </Text>
+
             <Text style={styles.bookingValue}>
               {duracaoAtual.minutos} minutos
             </Text>
@@ -563,6 +596,8 @@ export default function PerfilIndividualDogWalker({
             color="#FFFFFF"
           />
         </TouchableOpacity>
+
+        {/* FOOTER */}
 
         <View style={styles.footer}>
           <Ionicons

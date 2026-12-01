@@ -1,3 +1,4 @@
+
 import React from 'react';
 import {
   View,
@@ -9,6 +10,7 @@ import {
   Image,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 
 const dogWalkers = [
   {
@@ -18,6 +20,7 @@ const dogWalkers = [
     rating: 4.9,
     walks: 128,
     description: 'Adoro cães e tenho experiência com passeios de todos os portes.',
+    fullDescription: 'Sou apaixonada por animais desde pequena. Tenho experiência com cães de diferentes portes e personalidades. Gosto de proporcionar passeios divertidos, seguros e adaptados às necessidades de cada patudo.',
     image: 'https://i.pravatar.cc/300?img=47',
   },
   {
@@ -27,6 +30,7 @@ const dogWalkers = [
     rating: 4.8,
     walks: 96,
     description: 'Passeios tranquilos, seguros e com muita diversão.',
+    fullDescription: 'Gosto de passar tempo ao ar livre e de conhecer novos cães. Procuro adaptar cada passeio à personalidade e energia de cada animal.',
     image: 'https://i.pravatar.cc/300?img=12',
   },
   {
@@ -36,6 +40,7 @@ const dogWalkers = [
     rating: 5.0,
     walks: 74,
     description: 'Apaixonada por animais e disponível para cuidar do seu melhor amigo.',
+    fullDescription: 'Sou uma pessoa responsável e apaixonada por animais. Tenho especial gosto por passeios ao ar livre e por garantir que cada cão se sente confortável e seguro.',
     image: 'https://i.pravatar.cc/300?img=32',
   },
   {
@@ -45,16 +50,26 @@ const dogWalkers = [
     rating: 4.9,
     walks: 153,
     description: 'Experiência com cães pequenos, médios e grandes.',
+    fullDescription: 'Tenho experiência com cães de vários tamanhos e temperamentos. A minha prioridade é proporcionar passeios seguros, divertidos e cheios de atenção.',
     image: 'https://i.pravatar.cc/300?img=11',
   },
 ];
 
-export default function PerfilDogWalker({ navigation }) {
+export default function PerfilDogWalker() {
+  const router = useRouter();
+
+  // Voltar à página inicial
+  const voltarInicio = () => {
+    router.replace('/pags');
+  };
+
+  // Abrir o perfil individual selecionado
   const selecionarDogWalker = (walker) => {
-    navigation.navigate('Pagamento', {
-      dogWalker: walker,
-      valor: 5,
-      duracao: 50,
+    router.push({
+      pathname: '/pags/PerfilIndividual',
+      params: {
+        walker: JSON.stringify(walker),
+      },
     });
   };
 
@@ -68,14 +83,19 @@ export default function PerfilDogWalker({ navigation }) {
         {/* HEADER */}
         <View style={styles.header}>
           <TouchableOpacity
-            onPress={() => navigation.goBack()}
+            onPress={voltarInicio}
             style={styles.backButton}
+            activeOpacity={0.8}
           >
-            <Ionicons name="arrow-back" size={25} color="#17233F" />
+            <Ionicons
+              name="arrow-back"
+              size={25}
+              color="#17233F"
+            />
           </TouchableOpacity>
 
           <Text style={styles.logo}>
-            AuGo<span style={styles.logoExclamation}>!</span>
+            AuGo<Text style={styles.logoExclamation}>!</Text>
           </Text>
 
           <View style={styles.headerSpace} />
@@ -117,7 +137,7 @@ export default function PerfilDogWalker({ navigation }) {
           </Text>
         </View>
 
-        {/* LISTA */}
+        {/* LISTA DE DOG WALKERS */}
         <Text style={styles.sectionTitle}>
           Dog walkers disponíveis
         </Text>
@@ -329,13 +349,10 @@ const styles = StyleSheet.create({
     padding: 14,
     backgroundColor: '#FFFFFF',
     borderRadius: 20,
-
     flexDirection: 'row',
     alignItems: 'center',
-
     borderWidth: 1,
     borderColor: '#E8EAEA',
-
     shadowColor: '#000',
     shadowOffset: {
       width: 0,

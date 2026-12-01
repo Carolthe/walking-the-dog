@@ -12,6 +12,7 @@ import {
   Ionicons,
   Feather,
 } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
 
 const Option = ({ title, icon, active }) => (
   <TouchableOpacity
@@ -26,6 +27,13 @@ const Option = ({ title, icon, active }) => (
 );
 
 export default function ServiceCard() {
+
+  const router = useRouter();
+
+  const continuar = () => {
+    router.push("/pags/PerfilDogWalker");
+  };
+
   return (
     <View style={styles.card}>
       <View style={styles.grid}>
@@ -77,7 +85,7 @@ export default function ServiceCard() {
           style={styles.textInput}
         />
       </View>
-         <View style={styles.input}>
+      <View style={styles.input}>
         <Ionicons
           name="location-outline"
           size={20}
@@ -89,7 +97,11 @@ export default function ServiceCard() {
         />
       </View>
 
-      <TouchableOpacity style={styles.button}>
+      <TouchableOpacity
+        style={styles.button}
+        onPress={continuar}
+        activeOpacity={0.85}
+      >
         <Text style={styles.buttonText}>Continuar →</Text>
       </TouchableOpacity>
     </View>
