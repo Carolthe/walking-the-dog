@@ -1,5 +1,4 @@
 
-import React from 'react';
 import {
   View,
   Text,
@@ -60,7 +59,7 @@ export default function PerfilDogWalker() {
 
   // Voltar à página inicial
   const voltarInicio = () => {
-    router.replace('/pags');
+    router.replace('/');
   };
 
   // Abrir o perfil individual selecionado

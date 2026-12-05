@@ -1,7 +1,7 @@
-import Header from "../components/Header";
-import ServiceCard from "../components/home/ServiceCard";
-import InfoCard from "../components/home/InfoCard";
-import Rating from "../components/home/Rating";
+import Header from "../app/components/Header";
+import ServiceCard from "../app/components/home/ServiceCard";
+import InfoCard from "../app/components/home/InfoCard";
+import Rating from "../app/components/home/Rating";
 import {
   SafeAreaView,
   ScrollView,

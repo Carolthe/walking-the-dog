@@ -132,6 +132,10 @@ export default function PerfilIndividualDogWalker() {
   };
 
   // CONTINUAR PARA PAGAMENTO
+
+  // CONTINUAR PARA PAGAMENTO
+
+  // CONTINUAR PARA PAGAMENTO
   const continuarPagamento = () => {
     if (!horarioSelecionado) {
       Alert.alert(
@@ -141,14 +145,15 @@ export default function PerfilIndividualDogWalker() {
       return;
     }
 
+    // Abrir a página de pagamento e enviar os dados
     router.push({
       pathname: '/pags/Pagamento',
       params: {
-        dogWalkerName: nome,
+        dogWalkerName: String(nome),
         valor: String(duracaoAtual.preco),
         duracao: String(duracaoAtual.minutos),
-        dia: diaAtual.nome,
-        horario: horarioSelecionado,
+        dia: String(diaAtual.nome),
+        horario: String(horarioSelecionado),
       },
     });
   };
