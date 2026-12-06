@@ -8,14 +8,14 @@ export default function Header() {
       <Text style={styles.logo}>AuGo!</Text>
 
       <TouchableOpacity style={styles.button}>
-        <Text style={styles.buttonText}>Agendar agora</Text>
+        <Text style={styles.buttonText}>Contactar</Text>
       </TouchableOpacity>
 
-      <TouchableOpacity>
+      {/* <TouchableOpacity>
         <Feather name="menu" size={28} color="#222" />
-      </TouchableOpacity>
+      </TouchableOpacity> */}
     </View>
-  );
+  )
 }
 
 const styles = StyleSheet.create({
